@@ -18,5 +18,15 @@ resource "azurerm_policy_virtual_machine_configuration_assignment" "policy_virtu
     }
     version = each.value.configuration.version
   }
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      read   = timeouts.value.read
+      update = timeouts.value.update
+    }
+  }
 }
 
